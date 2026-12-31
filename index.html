@@ -7,8 +7,8 @@
 <style>
   html,body{margin:0;padding:0;background:transparent;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;}
   .wrap{padding:6px 4px;}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;}
-  .card{border:1px solid #e6e6e3;border-radius:12px;background:#fff;height:200px;overflow:hidden;padding:2px 2px 0;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;}
+  .card{border:1px solid #e6e6e3;border-radius:12px;background:#fff;height:150px;overflow:hidden;padding:2px 2px 0;}
   .card .tradingview-widget-container{height:100%;}
   .foot{font-size:11px;color:#9b9a97;margin:6px 4px 0;text-align:right;}
   .foot a{color:#9b9a97;}
@@ -17,26 +17,25 @@
 <body>
 <div class="wrap">
   <div class="grid" id="grid"></div>
-  <div class="foot">시세: <a href="https://kr.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · 거래소별로 지연될 수 있음</div>
+  <div class="foot">시세: <a href="https://kr.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · S&P·나스닥·다우는 거의 24시간 거래되는 지수 CFD, EWY는 미국 상장 한국 ETF</div>
 </div>
 <script>
   // [표시이름, TradingView 심볼, 범위]
   var SYMBOLS = [
-    ["코스피",   "KRX:KOSPI"],
-    ["코스닥",   "KRX:KOSDAQ"],
-    ["S&P 500", "FOREXCOM:SPXUSD"],
-    ["나스닥",   "NASDAQ:IXIC"],
-    ["다우존스", "FOREXCOM:DJI"],
-    ["SOXX",    "NASDAQ:SOXX"],
-    ["원/달러",  "FX_IDC:USDKRW"]
+    ["S&P 500",  "FOREXCOM:SPXUSD"],
+    ["나스닥 100","FOREXCOM:NSXUSD"],
+    ["다우존스",  "FOREXCOM:DJI"],
+    ["SOXX",     "NASDAQ:SOXX"],
+    ["한국 EWY",  "AMEX:EWY"],
+    ["원/달러",   "FX_IDC:USDKRW"]
   ];
   var q = new URLSearchParams(location.search);
   var range = q.get("range") || "1D";
   var theme = q.get("theme") === "dark" ? "dark" : "light";
-  if (theme === "dark") document.querySelectorAll(".card").forEach(function(c){c.style.background="#191919";});
   var grid = document.getElementById("grid");
   SYMBOLS.forEach(function(s){
     var card = document.createElement("div"); card.className = "card";
+    if (theme === "dark") { card.style.background = "#191919"; card.style.borderColor = "#2f2f2f"; }
     var c = document.createElement("div"); c.className = "tradingview-widget-container";
     var w = document.createElement("div"); w.className = "tradingview-widget-container__widget";
     c.appendChild(w);

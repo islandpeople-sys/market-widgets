@@ -6,12 +6,12 @@
 <title>실시간 헤드라인</title>
 <style>
   html,body{margin:0;padding:0;background:transparent;overflow-x:hidden;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;}
-  .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:4px;height:calc(100vh - 30px);box-sizing:border-box;}
+  .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:4px;height:calc(100vh - 30px);box-sizing:border-box;}
   @media (max-width:900px){.wrap{grid-template-columns:1fr;height:auto}.box{height:480px}}
   .box{border:1px solid #ececea;border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column;}
-  .box h3{margin:0;padding:9px 12px 6px;font-size:13px;color:#191919;border-bottom:1px solid #f1f1ef;}
-  .box h3 small{font-weight:400;color:#8b8b88;font-size:11px;margin-left:6px;}
-  .tv{flex:1;min-height:0;}
+  .box h3{margin:0;padding:12px 16px 9px;font-size:16px;color:#191919;border-bottom:1px solid #f1f1ef;}
+  .box h3 small{font-weight:400;color:#8b8b88;font-size:12px;margin-left:8px;}
+  .tv{flex:1;min-height:0;padding:0 6px;}
   .tv .tradingview-widget-container{height:100%;}
   .foot{font-size:10.5px;color:#8b8b88;text-align:right;padding:4px 6px;}
   .foot a{color:#8b8b88;}
@@ -21,8 +21,6 @@
 <div class="wrap">
   <div class="box"><h3>📰 미국 증시 <small>시장 전체 헤드라인</small></h3><div class="tv" id="w1"></div></div>
   <div class="box"><h3>🏦 매크로 <small>지수·달러·원자재</small></h3><div class="tv" id="w3"></div></div>
-  <div class="box"><h3>💚 엔비디아 <small>NVDA</small></h3><div class="tv" id="w2"></div></div>
-  <div class="box"><h3>💾 마이크론 <small>MU</small></h3><div class="tv" id="w4"></div></div>
 </div>
 <div class="foot">헤드라인: <a href="https://kr.tradingview.com/news/" target="_blank" rel="noopener">TradingView</a> 뉴스 위젯 · 실시간 · 제목을 누르면 원문</div>
 <script>
@@ -31,14 +29,12 @@
     var w = document.createElement("div"); w.className = "tradingview-widget-container__widget"; c.appendChild(w);
     var s = document.createElement("script"); s.async = true;
     s.src = "https://s3.tradingview.com/external-embedding/embed-widget-timeline.js";
-    var base = {displayMode:"compact", isTransparent:true, colorTheme:"light", locale:"kr", width:"100%", height:"100%"};
+    var base = {displayMode:"regular", isTransparent:true, colorTheme:"light", locale:"kr", width:"100%", height:"100%"};
     for (var k in cfg) base[k] = cfg[k];
     s.text = JSON.stringify(base); c.appendChild(s);
     document.getElementById(id).appendChild(c);
   }
   mount("w1", {feedMode:"market", market:"stock"});
-  mount("w2", {feedMode:"symbol", symbol:"NASDAQ:NVDA"});
-  mount("w4", {feedMode:"symbol", symbol:"NASDAQ:MU"});
   mount("w3", {feedMode:"market", market:"index"});
 </script>
 </body>

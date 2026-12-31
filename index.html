@@ -11,10 +11,11 @@
   .sec{display:flex;align-items:baseline;gap:8px;margin:2px 4px 8px;font-size:13px;font-weight:700;}
   .sec small{font-weight:400;color:var(--sub);font-size:11.5px;}
   .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-bottom:10px;}
-  #core{grid-template-columns:repeat(7,1fr);}
-  @media (max-width:1100px){.grid,#core{grid-template-columns:repeat(4,1fr);}}
-  @media (max-width:560px){.grid,#core{grid-template-columns:repeat(2,1fr);}}
-  .tv{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--card);height:192px;overflow:hidden;padding:2px 2px 0;}
+  #core{grid-template-columns:repeat(9,1fr);}
+  #extra{grid-template-columns:repeat(10,1fr);}
+  @media (max-width:1100px){.grid,#core,#extra{grid-template-columns:repeat(4,1fr);}}
+  @media (max-width:560px){.grid,#core,#extra{grid-template-columns:repeat(2,1fr);}}
+  .tv{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--card);height:240px;overflow:hidden;padding:2px 2px 0;}
   .tv .tradingview-widget-container{height:100%;}
   .tag{position:absolute;left:8px;bottom:5px;font-size:10.5px;color:var(--sub);background:var(--card);padding:0 3px;border-radius:4px;z-index:2;pointer-events:none;}
   .foot{font-size:10.5px;color:var(--sub);margin:0 4px;text-align:right;line-height:1.5;}
@@ -24,9 +25,9 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="sec">⚡ 실시간 흐름 <small>나스닥·S&P는 24시간 거래되는 지수 CFD</small></div>
+  <div class="sec">🌐 24시간 흐름 <small>지수·원자재·VIX·달러는 거의 24시간 거래되는 CFD · 지금 시간 기준으로 움직임</small></div>
   <div class="grid" id="core"></div>
-  <div class="sec">🧭 함께 보면 좋은 지표 <small>변동성·달러·금리·원자재·한국</small></div>
+  <div class="sec">📈 개별 종목·ETF <small>미국 정규장(한국 23:30~06:00) 흐름 · 데이마켓 시세는 증권사 앱에서</small></div>
   <div class="grid" id="extra"></div>
   <div class="foot">시세: <a href="https://kr.tradingview.com/" target="_blank" rel="noopener">TradingView</a> 무료 위젯 · 거래소별로 지연될 수 있음 · 판단 보조 자료이며 금융 자문이 아닙니다</div>
 </div>
@@ -37,6 +38,15 @@
   var CORE = [
     ["FOREXCOM:NSXUSD", "나스닥 100"],
     ["FOREXCOM:SPXUSD", "S&P 500"],
+    ["OANDA:WTICOUSD",  "WTI 원유"],
+    ["OANDA:XAUUSD",    "금"],
+    ["OANDA:XCUUSD",    "구리"],
+    ["CAPITALCOM:VIX",  "VIX 공포지수"],
+    ["CAPITALCOM:DXY",  "달러인덱스"],
+    ["FX_IDC:USDKRW",   "원/달러"],
+    ["BITSTAMP:BTCUSD", "비트코인"]
+  ];
+  var EXTRA = [
     ["NASDAQ:QQQ",      "나스닥100 ETF"],
     ["NASDAQ:SOXX",     "반도체 ETF"],
     ["NASDAQ:ANT",      "앤트로픽"],
@@ -54,18 +64,9 @@
     ["NASDAQ:AMD",      "AMD"],
     ["NASDAQ:MSFT",     "마이크로소프트"],
     ["NASDAQ:PLTR",     "팔란티어"],
-    ["FX_IDC:USDKRW",   "원/달러"],
-    ["BITSTAMP:BTCUSD", "비트코인"]
-  ];
-  var EXTRA = [
-    ["CAPITALCOM:VIX",  "VIX 공포지수"],
-    ["CAPITALCOM:DXY",  "달러인덱스"],
-    ["NASDAQ:TLT",      "미 장기국채 ETF (금리와 반대)"],
     ["NYSE:TSM",        "TSMC"],
-    ["AMEX:KORU",       "한국 3배 레버리지 ETF"],
-    ["OANDA:XCUUSD",    "구리"],
-    ["OANDA:WTICOUSD",  "WTI 원유"],
-    ["OANDA:XAUUSD",    "금"]
+    ["NASDAQ:TLT",      "미 장기국채 ETF"],
+    ["AMEX:KORU",       "한국 3배 ETF"]
   ];
   function add(list, id){
     var g = document.getElementById(id);

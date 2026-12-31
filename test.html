@@ -22,24 +22,14 @@
 <script>
   // [표시이름, TradingView 심볼, 범위]
   var SYMBOLS = [
-    ["KRX:KOSPI200","KRX:KOSPI200"],
-    ["TVC:KOSPI","TVC:KOSPI"],
-    ["INDEX:KOSPI","INDEX:KOSPI"],
-    ["KRX:069500","KRX:069500"],
-    ["KRX:229200","KRX:229200"],
-    ["KRX:KOSDAQ150","KRX:KOSDAQ150"],
-    ["KRX:005930","KRX:005930"],
-    ["FOREXCOM:NSXUSD","FOREXCOM:NSXUSD"],
-    ["NASDAQ:QQQ","NASDAQ:QQQ"],
-    ["CAPITALCOM:KOR200","CAPITALCOM:KOR200"],
-    ["PEPPERSTONE:KOR200","PEPPERSTONE:KOR200"],
-    ["OANDA:KR200KRW","OANDA:KR200KRW"],
-    ["TVC:NDQ","TVC:NDQ"],
-    ["NASDAQ:NDX","NASDAQ:NDX"],
-    ["CBOE:SPX","CBOE:SPX"],
-    ["TVC:SPX","TVC:SPX"],
-    ["TVC:DJI","TVC:DJI"],
-    ["NASDAQ:COMP","NASDAQ:COMP"]
+    ["AMEX:EWY","AMEX:EWY"],
+    ["AMEX:FLKR","AMEX:FLKR"],
+    ["AMEX:KORU","AMEX:KORU"],
+    ["CAPITALCOM:KR200","CAPITALCOM:KR200"],
+    ["SAXO:KOSPI200","SAXO:KOSPI200"],
+    ["FX:KOR200","FX:KOR200"],
+    ["FOREXCOM:SPXUSD","FOREXCOM:SPXUSD"],
+    ["FOREXCOM:DJI","FOREXCOM:DJI"]
   ];
   var q = new URLSearchParams(location.search);
   var range = q.get("range") || "1D";

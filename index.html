@@ -6,11 +6,14 @@
 <title>시장 시세</title>
 <style>
   :root{--up:#e5383b;--down:#1e6bff;--ink:#191919;--sub:#8b8b88;--line:#ececea;--card:#fff;}
-  html,body{margin:0;padding:0;background:transparent;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;color:var(--ink);}
+  html,body{overflow-x:hidden;margin:0;padding:0;background:transparent;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;color:var(--ink);}
   .wrap{padding:4px 4px 6px;}
   .sec{display:flex;align-items:baseline;gap:8px;margin:2px 4px 8px;font-size:13px;font-weight:700;}
   .sec small{font-weight:400;color:var(--sub);font-size:11.5px;}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;}
+  #cards{grid-template-columns:repeat(4,1fr);}
+  @media (max-width:900px){#cards{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:480px){#cards{grid-template-columns:1fr;}}
   .tv{border:1px solid var(--line);border-radius:12px;background:var(--card);height:150px;overflow:hidden;padding:2px 2px 0;}
   .tv .tradingview-widget-container{height:100%;}
   .card{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 14px 10px;box-shadow:0 1px 2px rgba(0,0,0,.03);}
@@ -24,7 +27,7 @@
   svg.sp{display:block;width:100%;height:64px;margin:4px 0 2px;}
   .cap{display:flex;justify-content:space-between;font-size:10.5px;color:var(--sub);margin-bottom:6px;}
   .st2{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:3px;font-size:12px;border-top:1px solid var(--line);padding-top:7px;font-variant-numeric:tabular-nums;}
-  .st2 div{display:flex;justify-content:space-between;}
+  .st2 div{display:flex;justify-content:space-between;white-space:nowrap;gap:6px;}
   .st2 span:first-child{color:#55534e;}
   .foot{font-size:10.5px;color:var(--sub);margin:8px 4px 0;text-align:right;line-height:1.5;}
   .foot a{color:var(--sub);}

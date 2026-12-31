@@ -64,7 +64,7 @@
     var x = function(i){ return (i/(pts.length-1))*W; };
     var y = function(v){ return H - (v-mn)/(mx-mn)*H; };
     var d = pts.map(function(v,i){ return (i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1); }).join(" ");
-    var up = it.chart.type === "intraday" ? it.change >= 0 : pts[pts.length-1] >= pts[0];
+    var up = it.change >= 0;
     var col = up ? "var(--up)" : "var(--down)";
     var fill = up ? "rgba(229,56,59,.10)" : "rgba(30,107,255,.10)";
     var refY = base!==null ? y(base) : H;
@@ -115,7 +115,6 @@
     ["S&P 500",  "FOREXCOM:SPXUSD"],
     ["나스닥 100","FOREXCOM:NSXUSD"],
     ["다우존스",  "FOREXCOM:DJI"],
-    ["SOX",      "NASDAQ:SOX"],
     ["SOXX",     "NASDAQ:SOXX"],
     ["마이크론",  "NASDAQ:MU"],
     ["앤트로픽",  "NASDAQ:ANT"],
